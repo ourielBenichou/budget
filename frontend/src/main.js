@@ -233,7 +233,7 @@ function saveToLocalStorage() {
 
 async function saveTransactionToServer(transaction) {
     try {
-        const response = await fetch('http://localhost:5000/api/transactions', {
+        const response = await fetch('https://budget-app-5g9g.onrender.com', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(transaction)
