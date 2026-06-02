@@ -4,16 +4,20 @@ import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import Transaction from './models/Transaction.js'; // ייבוא המודל שיצרנו
 
-dotenv.config();
+import 'dotenv/config';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
 // התחברות ל-DB (הקוד שכבר יש לך)
-mongoose.connect(process.env.MONGO_URI)
+
+mongoose.connect(process.env.MONGO_URI, {
+  serverSelectionTimeoutMS: 5000 // ינסה להתחבר רק ל-5 שניות
+})
     .then(() => console.log('✅ Connected to MongoDB successfully!'))
     .catch((err) => console.error('❌ MongoDB connection error:', err));
+console.log("Attempting to connect to MongoDB...");
 
 // נתיב להוספת הוצאה/הכנסה חדשה
 app.post('/api/transactions', async (req, res) => {
