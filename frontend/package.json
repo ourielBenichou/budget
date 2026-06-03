@@ -1,4 +1,6 @@
+{
 "scripts": {
   "dev": "vite",
   "start": "some-command"
+}
 }
